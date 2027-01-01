@@ -25,7 +25,7 @@ def main():
 
 def scrape_headlines(url):
     headers = {
-        "User-Agent": "Mozilla/5.0 (compatible; MyScrapper/1.0)"
+        "User-Agent": "Mozilla/5.0 (compatible; MyScrapper/1.0)",
     }
 
     try:

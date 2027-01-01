@@ -3,8 +3,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 
 # Target and port-range, change it for practice
-TARGET = "scanme.nmap.org" # Change to local IP if needed
-PORTS = range(1, 1025) # Common ports 1-1024
+TARGET = "scanme.nmap.org"  # Change to local IP if needed
+PORTS = range(1, 1025)  # Common ports 1-1024
+
 
 def main():
     print(f"Starting scan on {TARGET}")
@@ -23,10 +24,11 @@ def main():
     print(f"\nScan finished at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print(f"Open ports found: {sorted(open_ports) if open_ports else 'None'}")
 
+
 def scan_port(port):
     """Try to connect to a single port"""
     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    sock.settimeout(1) # Short timeout to prevent hang
+    sock.settimeout(1)  # Short timeout to prevent hang
 
     try:
         result = sock.connect_ex((TARGET, port))
@@ -39,6 +41,6 @@ def scan_port(port):
         sock.close()
     return None
 
+
 if __name__ == "__main__":
     main()
-
